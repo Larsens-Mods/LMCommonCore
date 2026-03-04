@@ -204,16 +204,6 @@ public interface DeferredSupplier<T> extends Supplier<T>, Holder<T> {
     }
 
     /**
-     * Check whether this Deferred Suppliers content matches a {@link Holder}
-     * @param holder The holder to check against
-     * @return True, if the stored value matches the holder
-     */
-    @Override
-    default boolean is(@NotNull Holder<T> holder) {
-        return holder.is(getKey());
-    }
-
-    /**
      * Get a {@link Stream} of tags the stored value matches with
      * @return The corresponding stream
      */

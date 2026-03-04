@@ -21,7 +21,7 @@ public class FabricWrappedRegister<T> implements IWrappedRegister<T> {
 
     @Override
     public <O extends T> DeferredSupplier<O> register(String name, Supplier<? extends O> supplier) {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(this.modID, name);
+        ResourceLocation id = new ResourceLocation(this.modID, name);
         O registeredObject = Registry.register(this.registry, id, supplier.get());
         return new FabricSupplier<>(registeredObject, this.registry, id);
     }

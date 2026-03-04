@@ -4,6 +4,7 @@ import de.larsensmods.lmcc.LMCCConstants;
 import de.larsensmods.lmcc.api.registry.DeferredSupplier;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.gameevent.GameEvent;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -47,25 +49,25 @@ public class WrappedSpawnEggItem extends SpawnEggItem {
     }
 
     @Override
-    public @NotNull EntityType<?> getType(@NotNull ItemStack pStack) {
-        EntityType<?> entityType = super.getType(pStack);
+    public @NotNull EntityType<?> getType(@Nullable CompoundTag nbt) {
+        EntityType<?> entityType = super.getType(nbt);
         return entityType == null ? this.entityTypeSupplier.get() : entityType;
     }
 
     //Dispense behaviour definition
     private static final DispenseItemBehavior DEFAULT_DISPENSE_BEHAVIOR = (source, stack) -> {
-        Direction face = source.state().getValue(DispenserBlock.FACING);
-        EntityType<?> type = ((SpawnEggItem)stack.getItem()).getType(stack);
+        Direction face = source.getBlockState().getValue(DispenserBlock.FACING);
+        EntityType<?> type = ((SpawnEggItem)stack.getItem()).getType(stack.getTag());
 
         try {
-            type.spawn(source.level(), stack, null, source.pos().relative(face), MobSpawnType.DISPENSER, face != Direction.UP, false);
+            type.spawn(source.getLevel(), stack, null, source.getPos().relative(face), MobSpawnType.DISPENSER, face != Direction.UP, false);
         } catch (Exception exception) {
-            DispenseItemBehavior.LOGGER.error("Error while dispensing spawn egg from dispenser at {}", source.pos(), exception);
+            DispenseItemBehavior.LOGGER.error("Error while dispensing spawn egg from dispenser at {}", source.getPos(), exception);
             return ItemStack.EMPTY;
         }
 
         stack.shrink(1);
-        source.level().gameEvent(GameEvent.ENTITY_PLACE, source.pos(), GameEvent.Context.of(source.state()));
+        source.getLevel().gameEvent(GameEvent.ENTITY_PLACE, source.getPos(), GameEvent.Context.of(source.getBlockState()));
         return stack;
     };
 

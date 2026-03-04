@@ -51,7 +51,7 @@ public class FabricSupplier<O, T extends O> implements DeferredSupplier<T> {
         if (this.holder != null) {
             return this.holder;
         }
-        Holder<O> tmpHolder = this.registry.getHolder(this.id).orElse(null);
+        Holder<O> tmpHolder = this.registry.wrapAsHolder(this.registry.get(this.id));
         return this.holder = (Holder<T>) tmpHolder;
     }
 

@@ -34,7 +34,7 @@ public class ForgeRegistryHelper implements IRegistryHelper {
     }
 
     @Override
-    public <T extends Mob> void registerToSpawnPlacementsRegistry(DeferredSupplier<EntityType<T>> entityType, SpawnPlacementType spawnPlacementType, Heightmap.Types heightmapType, SpawnPlacements.SpawnPredicate<T> predicate) {
+    public <T extends Mob> void registerToSpawnPlacementsRegistry(DeferredSupplier<EntityType<T>> entityType, SpawnPlacements.Type spawnPlacementType, Heightmap.Types heightmapType, SpawnPlacements.SpawnPredicate<T> predicate) {
         CommonModEventsHandler.spawnPlacements.add(new SpawnPlacementRegistryWrapper<>(entityType, spawnPlacementType, heightmapType, predicate));
     }
 
@@ -62,11 +62,11 @@ public class ForgeRegistryHelper implements IRegistryHelper {
 
     private static class SpawnPlacementRegistryWrapper<T extends Mob> {
         DeferredSupplier<EntityType<T>> entityType;
-        SpawnPlacementType spawnPlacementType;
+        SpawnPlacements.Type spawnPlacementType;
         Heightmap.Types heightmapType;
         SpawnPlacements.SpawnPredicate<T> predicate;
 
-        private SpawnPlacementRegistryWrapper(DeferredSupplier<EntityType<T>> entityType, SpawnPlacementType spawnPlacementType, Heightmap.Types heightmapType, SpawnPlacements.SpawnPredicate<T> predicate) {
+        private SpawnPlacementRegistryWrapper(DeferredSupplier<EntityType<T>> entityType, SpawnPlacements.Type spawnPlacementType, Heightmap.Types heightmapType, SpawnPlacements.SpawnPredicate<T> predicate) {
             this.entityType = entityType;
             this.spawnPlacementType = spawnPlacementType;
             this.heightmapType = heightmapType;

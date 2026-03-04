@@ -24,7 +24,7 @@ public class ForgeWrappedRegister<T> implements IWrappedRegister<T> {
 
     @Override
     public <O extends T> DeferredSupplier<O> register(String name, Supplier<? extends O> supplier) {
-        return new ForgeSupplier<>(this.register.register(name, supplier), this.registry, ResourceLocation.fromNamespaceAndPath(modID, name));
+        return new ForgeSupplier<>(this.register.register(name, supplier), this.registry, new ResourceLocation(modID, name));
     }
 
     @Override

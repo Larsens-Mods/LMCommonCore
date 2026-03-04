@@ -4,7 +4,6 @@ import de.larsensmods.lmcc.api.registry.DeferredSupplier;
 import de.larsensmods.lmcc.platform.Services;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.SpawnPlacementType;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -21,7 +20,7 @@ public class SpawnPlacementsRegistry {
      * @param predicate Predicate to check if spawning can occur
      * @param <T> Entity class of the type to register for
      */
-    public static <T extends Mob> void register(DeferredSupplier<EntityType<T>> entityType, SpawnPlacementType spawnPlacementType, Heightmap.Types heightmapType, SpawnPlacements.SpawnPredicate<T> predicate) {
+    public static <T extends Mob> void register(DeferredSupplier<EntityType<T>> entityType, SpawnPlacements.Type spawnPlacementType, Heightmap.Types heightmapType, SpawnPlacements.SpawnPredicate<T> predicate) {
         Services.REGISTRY.registerToSpawnPlacementsRegistry(entityType, spawnPlacementType, heightmapType, predicate);
     }
 
